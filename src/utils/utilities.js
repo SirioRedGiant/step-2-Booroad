@@ -7,4 +7,20 @@ const formatDate = (dateString) => {
   });
 };
 
-export { formatDate };
+//! WIP --> MAYBE
+const getHeaderColor = (id) => {
+  const colors = [
+    "primary",
+    "success",
+    "danger",
+    "warning",
+    "info",
+    "secondary",
+    "dark",
+  ];
+
+  const index = id % colors.length;
+  return `bg-${colors[index]}`;
+};
+
+export { formatDate, getHeaderColor };

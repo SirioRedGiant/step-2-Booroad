@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 
 import { FaCirclePlus } from "react-icons/fa6";
-import { formatDate } from "../utils/utilities";
 import { useTrips } from "../context/TripContext"; //!
+import TripCard from "../components/TripCard"; //!
 
 export default function HomePage() {
-  const { trips } = useTrips; //!
+  const { trips } = useTrips(); //!
 
   const currentDate = new Date();
   const currentTrips = trips.filter(
@@ -20,35 +20,37 @@ export default function HomePage() {
 
   return (
     <>
-      <h1 className="text-primary">BOOROAD</h1>
-      <h2 className="text-info">Gestione Viaggi</h2>
+      <header className="mb-5">
+        <h1 className="display-4 fw-bold text-primary">BOOROAD</h1>
+        <p className="lead text-secondary">
+          Gestione Viaggi per Guide Turistiche
+        </p>
+        <Link to="/add-trip" className="btn btn-success btn-lg shadow-sm">
+          <FaCirclePlus className="me-2" /> Aggiungi Viaggio
+        </Link>
+      </header>
 
-      <button className="btn btn-primary mt-5">
-        <FaCirclePlus /> Aggiungi Viaggio
-      </button>
-
-      <div className="bg-info my-5">
-        <h3>Viaggi in corso...</h3>
-        <ul>
+      <section className="mb-5 text-start">
+        <h3 className="border-bottom pb-2 mb-4 text-info">
+          Viaggi in corso...
+        </h3>
+        <div className="row">
           {currentTrips.map((trip) => (
-            <Link key={trip.id} to={`${trip.id}`}>
-              <li>{`Viaggio a ${trip.destination}\n dal: ${formatDate(trip.startDate)} - al: ${formatDate(trip.endDate)}\n n.partecipanti: ${trip.participants.length}`}</li>
-            </Link>
+            <TripCard key={trip.id} trip={trip} />
           ))}
-        </ul>
-      </div>
-      <div className="bg-info">
-        <h3>Viaggi in programma...</h3>
-        <ul>
+        </div>
+      </section>
+
+      <section className="text-start">
+        <h3 className="border-bottom pb-2 mb-4 text-secondary">
+          Prossimi Viaggi
+        </h3>
+        <div className="row">
           {futureTrips.map((trip) => (
-            <Link key={trip.id} to={`${trip.id}`}>
-              <li
-                key={trip.id}
-              >{`Viaggio a ${trip.destination}\n dal: ${formatDate(trip.startDate)} - al: ${formatDate(trip.endDate)}\n n.partecipanti: ${trip.participants.length}`}</li>
-            </Link>
+            <TripCard key={trip.id} trip={trip} />
           ))}
-        </ul>
-      </div>
+        </div>
+      </section>
     </>
   );
 }
